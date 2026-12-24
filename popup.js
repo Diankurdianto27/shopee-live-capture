@@ -131,6 +131,32 @@ async function refresh() {
     .join("");
 }
 
+async function requestCapture(tab, mode) {
+  try {
+    const result = await chrome.tabs.sendMessage(tab.id, { type: "capture", mode });
+    if (result && result.ok) return result;
+    if (result && result.error) throw new Error(result.error);
+  } catch (error) {
+    // Fallback: inject the content script on demand (also covers Site access = On click).
+  }
+
+  if (!chrome.scripting || !chrome.scripting.executeScript) {
+    throw new Error("Content script tidak terhubung.");
+  }
+
+  await chrome.scripting.executeScript({
+    target: { tabId: tab.id },
+    files: ["core.js", "content.js"]
+  });
+  await new Promise((resolve) => setTimeout(resolve, 100));
+
+  const result = await chrome.tabs.sendMessage(tab.id, { type: "capture", mode });
+  if (!result || !result.ok) {
+    throw new Error(result && result.error ? result.error : "Respons kosong dari halaman.");
+  }
+  return result;
+}
+
 async function prepareTab() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   currentTab = tab || null;
@@ -157,10 +183,7 @@ captureBtn.addEventListener("click", async () => {
   captureBtn.disabled = true;
   setStatus("Mengambil data yang terlihat…");
   try {
-    const result = await chrome.tabs.sendMessage(tab.id, {
-      type: "capture",
-      mode: isListingUrl(tab.url) ? "list" : "page"
-    });
+    const result = await requestCapture(tab, isListingUrl(tab.url) ? "list" : "page");
     if (!result || !result.ok) {
       throw new Error(result && result.error ? result.error : "Respons kosong dari halaman.");
     }

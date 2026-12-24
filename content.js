@@ -1,6 +1,9 @@
 (function () {
   "use strict";
 
+  if (globalThis.__shopeeLiveCaptureV2Loaded) return;
+  globalThis.__shopeeLiveCaptureV2Loaded = true;
+
   const core = globalThis.ShopeeLiveCapture;
   if (!core) return;
 

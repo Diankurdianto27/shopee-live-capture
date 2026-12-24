@@ -1,6 +1,6 @@
 # Shopee Live Capture v2
 
-Versi 0.2.1: **popup-only**, tanpa panel floating. Klik ikon extension → satu tombol sesuai halaman → data tersimpan lokal → ekspor JSON/CSV.
+Versi 0.2.2: **popup-only**, tanpa panel floating. Klik ikon extension → satu tombol sesuai halaman → data tersimpan lokal → ekspor JSON/CSV.
 
 Repo: `https://github.com/Diankurdianto27/shopee-live-capture`  
 Update manual: lihat [`UPDATE.md`](UPDATE.md). Chrome unpacked tidak auto-update.
@@ -25,7 +25,7 @@ Update manual: lihat [`UPDATE.md`](UPDATE.md). Chrome unpacked tidak auto-update
 - Popup membaca halaman aktif dan memilih mode otomatis.
 - Di halaman listing, mode default **Capture semua produk**.
 - Data URL sama diganti, tidak diduplikasi.
-- `manifest.version` 0.2.1 supaya perubahan terlihat di `chrome://extensions`.
+- `manifest.version` 0.2.2 supaya perubahan terlihat di `chrome://extensions`.
 
 ## Yang ditangkap
 
@@ -44,7 +44,9 @@ Update manual: lihat [`UPDATE.md`](UPDATE.md). Chrome unpacked tidak auto-update
 
 ## Kalau “Content script tidak terhubung”
 
-Ini biasanya **Site access** extension, bukan kategori/kartu produk:
+Popup v0.2.2 otomatis menyisipkan `core.js` + `content.js` ke tab aktif kalau koneksi awal gagal. Jadi coba klik **Capture** lagi dulu.
+
+Kalau tetap gagal, biasanya **Site access** extension:
 
 1. Buka `chrome://extensions`.
 2. Klik **Details** pada Shopee Live Capture v2.
@@ -52,7 +54,7 @@ Ini biasanya **Site access** extension, bukan kategori/kartu produk:
 4. Klik **Reload** (⟳) di kartu extension.
 5. Muat ulang halaman Shopee (`Ctrl+Shift+R`), lalu buka popup lagi.
 
-Kalau “On all sites” tidak muncul, pastikan extension aktif dan bukan versi lama. `chrome://extensions` harus menampilkan `v0.2.1`.
+Kalau “On all sites” tidak muncul, pastikan extension aktif dan bukan versi lama. `chrome://extensions` harus menampilkan `v0.2.2`.
 
 ## Test
 
