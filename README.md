@@ -2,6 +2,9 @@
 
 Versi 0.2.1: **popup-only**, tanpa panel floating. Klik ikon extension → satu tombol sesuai halaman → data tersimpan lokal → ekspor JSON/CSV.
 
+Repo: `https://github.com/Diankurdianto27/shopee-live-capture`  
+Update manual: lihat [`UPDATE.md`](UPDATE.md). Chrome unpacked tidak auto-update.
+
 ## Install
 
 1. Unzip `shopee-live-capture-v2.zip`.
