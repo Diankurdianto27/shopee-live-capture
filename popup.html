@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shopee Live Capture v2</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header>
+        <div>
+          <p class="eyebrow">Shopee Live Capture</p>
+          <h1>Data lokal</h1>
+        </div>
+        <span class="version">v0.2.1</span>
+      </header>
+
+      <p id="status" class="status">Membuka halaman…</p>
+
+      <section class="page">
+        <span>Halaman</span>
+        <strong id="page-type">-</strong>
+      </section>
+
+      <button id="capture" class="primary" type="button">Capture</button>
+      <button id="reload-tab" class="ghost" type="button" hidden>Muat ulang halaman</button>
+
+      <section class="stats">
+        <div><span id="count">0</span><small>rekaman</small></div>
+        <div><span id="last">-</span><small>terakhir</small></div>
+      </section>
+
+      <div class="actions">
+        <button id="export-json" type="button">JSON</button>
+        <button id="export-csv" type="button">CSV</button>
+        <button id="clear" type="button" class="danger">Hapus</button>
+      </div>
+
+      <h2>Terakhir</h2>
+      <ul id="list" class="list"></ul>
+
+      <footer>
+        Data disimpan di Chrome profile ini. Hanya data yang tampil di halaman.
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
